@@ -103,10 +103,43 @@ program
         message: "Please select the target frontend framework:",
         choices: ["React", "Vue", "HTML/CSS", "Other"],
       },
+      {
+        type: "input",
+        name: "componentName",
+        message: "Please enter the component name (e.g., MyComponent):",
+        validate: (input) => (input ? true : "Component name cannot be empty"),
+      },
+      {
+        type: "input",
+        name: "componentPath",
+        message:
+          "Please enter the path where the component should be generated (e.g., src/components/MyComponent):",
+        default: "src/components",
+        validate: (input) => (input ? true : "Component path cannot be empty"),
+      },
+      {
+        type: "confirm",
+        name: "createFolder",
+        message: "Create a new folder to wrap the generated component?",
+        default: true,
+      },
     ]);
 
+    // 如果选择创建文件夹，自动调整路径
+    let finalPath = answers.componentPath;
+    if (answers.createFolder) {
+      // 确保路径以组件名文件夹结尾
+      if (!finalPath.endsWith(answers.componentName)) {
+        finalPath = path.join(finalPath, answers.componentName);
+      }
+    }
+    
+    const folderInstruction = answers.createFolder
+      ? ` Create a new folder named "${answers.componentName}" to wrap the component.`
+      : "";
+    const prompt = `"${answers.figmaUrl}", \nConvert this to a ${answers.framework} component named "${answers.componentName}", Componentization and style separation are required.${folderInstruction} Generate the component at: ${finalPath}`
     await clipboardy.write(
-      `${answers.figmaUrl}, Convert this to a ${answers.framework} component, Componentization and style separation are required.`
+      prompt
     );
     console.log("\n🔄 Please follow these steps:\n");
     console.log(

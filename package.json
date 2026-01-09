@@ -1,6 +1,6 @@
 {
   "name": "figma-mcp-cli",
-  "version": "1.0.7",
+  "version": "1.0.11",
   "description": "A CLI to automate Figma MCP setup and code generation",
   "main": "index.js",
   "scripts": {
